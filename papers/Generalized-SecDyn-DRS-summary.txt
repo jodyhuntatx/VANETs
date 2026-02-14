@@ -1,0 +1,19 @@
+The paper presents a fully‑fledged reputation system that integrates blockchain, threshold cryptography,
+and a malicious‑secure multi‑party computation framework (MP‑SPDZ). The goal is to allow users to rate
+one another on a bounded scale while preserving privacy and protecting against dishonest majority. 
+
+The system is built in three layers:
+    (1) a client layer that collects ratings,
+    (2) a server layer that uses a 3‑party protocol to compute weighted ratings for each user, and 
+    (3) a blockchain layer that records the final aggregated reputation values on an Ethereum network.
+
+A 3‑party threshold scheme (3‑MPC) is employed to compute weighted sums securely, and the SPDZ
+protocol is used to achieve malicious‑secure arithmetic on the aggregated data. The final reputation
+is stored on the blockchain in a smart contract, ensuring transparency and tamper‑resistance.
+Experiments on a private Ethereum network (Ganache) and the MP‑SPDZ framework show that the system
+scales up to thousands of users while maintaining acceptable latency and throughput. The proposed
+architecture demonstrates that blockchain can be combined with secure multiparty computation to
+provide a dynamic, privacy‑preserving reputation system resistant to dishonest majority attacks.
+
+k-shares reputation protocol
+

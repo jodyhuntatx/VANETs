@@ -1,0 +1,234 @@
+  ┃  ### 1. Network‑level simulators for VANETs                                                                                ┃
+  ┃                                                                                                                            ┃
+  ┃                                                                                                                            ┃
+  ┃                        │                       │                       │                       │                           ┃
+  ┃  ──────────────────────┼───────────────────────┼───────────────────────┼───────────────────────┼───────────────────────    ┃
+  ┃                        │                       │                       │                       │                           ┃
+  ┃   ns‑3                 │ Protocol‑level        │ Safety & infotainment │ • Open source, highly │ • Steeper learning        ┃
+  ┃                        │ (IEEE 802.11p, DSRC,  │ apps, MAC/PHY         │ modular               │ curve (C++/Python)        ┃
+  ┃    (with               │                       │                       │                       │                           ┃
+  ┃                        │  LTE‑V2X)             │  studies              │                       │                           ┃
+  ┃                        │                       │                       │                       │                           ┃
+  ┃   INET/INET‑Framework) │                       │                       │ • Large community and │ • Simulation speed        ┃
+  ┃                        │                       │                       │ many ready‑to‑use     │ can be slow for large     ┃
+  ┃                        │                       │                       │ models                │                           ┃
+  ┃                        │                       │                       │                       │  topologies               ┃
+  ┃                        │                       │                       │                       │                           ┃
+  ┃                        │                       │                       │                       │                           ┃
+  ┃                        │                       │                       │ • Accurate channel &  │                           ┃
+  ┃                        │                       │                       │ mobility              │                           ┃
+  ┃                        │                       │                       │                       │                           ┃
+  ┃                        │                       │                       │  models               │                           ┃
+  ┃                        │                       │                       │                       │                           ┃
+  ┃                        │                       │                       │                       │                           ┃
+  ┃   OMNeT++ / INET       │ Network stack &       │ End‑to‑end            │ • Extensible          │ • Requires C++            ┃
+  ┃                        │ mobility (including   │ communication,        │ framework, easy to    │ knowledge                 ┃
+  ┃                        │                       │ security protocols,   │ plug‑in new modules   │                           ┃
+  ┃                        │  LTE/5G)              │ blockchain‑based key  │                       │                           ┃
+  ┃                        │                       │                       │                       │                           ┃
+  ┃                        │                       │  management           │                       │ • GUI and debugging       ┃
+  ┃                        │                       │                       │ • Good integration    │ can be cumbersome for     ┃
+  ┃                        │                       │                       │ with SUMO/Veins for   │ large                     ┃
+  ┃                        │                       │                       │                       │                           ┃
+  ┃                        │                       │                       │  mobility             │  scenarios                ┃
+  ┃                        │                       │                       │                       │                           ┃
+  ┃                        │                       │                       │                       │                           ┃
+  ┃   Veins                │ Coupled vehicular     │ Traffic‑aware         │ • Tight coupling of   │ • Requires both           ┃
+  ┃                        │ mobility &            │ routing, congestion   │ realistic mobility    │ OMNeT++ and SUMO          ┃
+  ┃    (OMNeT++ +          │                       │ control, security     │ (SUMO) and            │ installation              ┃
+  ┃                        │  network              │                       │ communication (INET)  │                           ┃
+  ┃    SUMO)               │                       │  evaluation           │                       │                           ┃
+  ┃                        │                       │                       │                       │                           ┃
+  ┃                        │                       │                       │                       │ • Limited support for     ┃
+  ┃                        │                       │                       │ • Mature ecosystem    │ non‑IEEE                  ┃
+  ┃                        │                       │                       │ for V2X               │                           ┃
+  ┃                        │                       │                       │                       │  protocols                ┃
+  ┃                        │                       │                       │  studies              │                           ┃
+  ┃                        │                       │                       │                       │                           ┃
+  ┃                        │                       │                       │                       │                           ┃
+  ┃   JiST/SWANS           │ Scalable              │ Large‑scale urban     │ • Extremely fast      │ • Less realistic          ┃
+  ┃                        │ delay‑tolerant        │ VANETs, opportunistic │ event‑driven          │ PHY/MAC models            ┃
+  ┃                        │                       │                       │ simulation            │                           ┃
+  ┃                        │  networking           │  routing              │                       │                           ┃
+  ┃                        │                       │                       │                       │                           ┃
+  ┃                        │                       │                       │                       │ • Steeper learning        ┃
+  ┃                        │                       │                       │ • Good for exploring  │ curve for                 ┃
+  ┃                        │                       │                       │                       │                           ┃
+  ┃                        │                       │                       │  scalability          │  Java                     ┃
+  ┃                        │                       │                       │                       │                           ┃
+  ┃                        │                       │                       │                       │                           ┃
+  ┃   Limosim              │ Lightweight mobility  │ Rapid prototyping,    │ • Very fast, simple   │ • Limited PHY/MAC         ┃
+  ┃                        │ &                     │ small‑scale           │ to set up             │ realism                   ┃
+  ┃                        │                       │                       │                       │                           ┃
+  ┃                        │  network              │  experiments          │                       │                           ┃
+  ┃   (Python)             │                       │                       │                       │                           ┃
+  ┃                        │                       │                       │ • Good for            │ • Less community          ┃
+  ┃                        │                       │                       │                       │                           ┃
+  ┃                        │                       │                       │  teaching             │  support                  ┃
+  ┃                        │                       │                       │                       │                           ┃
+  ┃                                                                                                                            ┃
+  ┃                                                                                                                            ┃
+  ┃  Take‑away:                                                                                                                ┃
+  ┃                                                                                                                            ┃
+  ┃  • For protocol‑level studies that need detailed PHY/MAC, ns‑3 or OMNeT++ are the go‑to choices.                           ┃
+  ┃  • For traffic‑aware studies that require realistic mobility, Veins (OMNeT++ + SUMO) or Limosim are preferable.            ┃
+  ┃  • For scalability or large‑scale scenarios, JiST/SWANS is efficient but less realistic at the physical layer.             ┃
+  ┃                                                                                                                            ┃
+  ┃  ─────────────────────────────────────────                                                                                 ┃
+  ┃                                                                                                                            ┃
+  ┃  ### 2. Cyber‑security‑focused simulators / frameworks                                                                     ┃
+  ┃                                                                                                                            ┃
+  ┃                                                                                                                            ┃
+  ┃                              │                             │                             │                                 ┃
+  ┃  ────────────────────────────┼─────────────────────────────┼─────────────────────────────┼─────────────────────────────    ┃
+  ┃                              │                             │                             │                                 ┃
+  ┃   Veins + OMNeT++            │ In‑vehicle network          │ • Built on a realistic      │ • Limited to rule‑based or      ┃
+  ┃                              │ intrusion                   │ VANET stack                 │ simple ML                       ┃
+  ┃    (custom IDS               │                             │                             │                                 ┃
+  ┃                              │  detection                  │                             │  models                         ┃
+  ┃    modules)                  │                             │                             │                                 ┃
+  ┃                              │                             │ • Easy to inject            │                                 ┃
+  ┃                              │                             │                             │                                 ┃
+  ┃                              │                             │  attacks                    │                                 ┃
+  ┃                              │                             │                             │                                 ┃
+  ┃                              │                             │                             │                                 ┃
+  ┃   VSim                       │ Attack‑defense              │ • Supports a variety of     │ • Not widely maintained;        ┃
+  ┃                              │                             │ attack models (e.g.,        │ limited                         ┃
+  ┃    (VANET security           │  scenarios                  │ spoofing,                   │                                 ┃
+  ┃                              │                             │                             │  documentation                  ┃
+  ┃    simulation)               │                             │  DoS)                       │                                 ┃
+  ┃                              │                             │                             │                                 ┃
+  ┃                              │                             │                             │                                 ┃
+  ┃   SimuSec                    │ Security analysis of V2X    │ • Modular attack/defense    │ • Requires substantial          ┃
+  ┃                              │                             │                             │ setup; not integrated with      ┃
+  ┃    (security‑aware           │  protocols                  │  injection                  │ mobility                        ┃
+  ┃   simulation                 │                             │                             │                                 ┃
+  ┃                              │                             │                             │  simulators                     ┃
+  ┃    framework)                │                             │                             │                                 ┃
+  ┃                              │                             │                             │                                 ┃
+  ┃                              │                             │                             │                                 ┃
+  ┃   Blockchain‑based testbeds  │ Secure message exchange,    │ • Demonstrates feasibility  │ • Simplistic                    ┃
+  ┃                              │ key                         │ of blockchain in            │ implementation; no              ┃
+  ┃    (e.g.,                    │                             │                             │ performance                     ┃
+  ┃                              │  management                 │  VANETs                     │                                 ┃
+  ┃    Veins‑Blockchain)         │                             │                             │  evaluation                     ┃
+  ┃                              │                             │                             │                                 ┃
+  ┃                                                                                                                            ┃
+  ┃                                                                                                                            ┃
+  ┃  Take‑away:                                                                                                                ┃
+  ┃                                                                                                                            ┃
+  ┃  • Most security studies still rely on custom modules within existing network simulators (ns‑3, OMNeT++/Veins).            ┃
+  ┃  • Dedicated security simulators exist but are less mature; researchers often combine a network simulator with a separate  ┃
+  ┃  security framework.                                                                                                       ┃
+  ┃                                                                                                                            ┃
+  ┃  ─────────────────────────────────────────                                                                                 ┃
+  ┃                                                                                                                            ┃
+  ┃  ### 3. Data‑processing / Machine‑learning simulators for VANETs                                                           ┃
+  ┃                                                                                                                            ┃
+  ┃                                                                                                                            ┃
+  ┃                             │                             │                             │                                  ┃
+  ┃  ───────────────────────────┼─────────────────────────────┼─────────────────────────────┼──────────────────────────────    ┃
+  ┃                             │                             │                             │                                  ┃
+  ┃   SUMO                      │ Road‑traffic data,          │ • Open source, fine‑grained │ • No built‑in ML; must be        ┃
+  ┃                             │ trajectory                  │ control of vehicles         │ combined with other              ┃
+  ┃    (traffic                 │                             │                             │                                  ┃
+  ┃                             │  generation                 │                             │  tools                           ┃
+  ┃    generation)              │                             │                             │                                  ┃
+  ┃                             │                             │ • Integrates with           │                                  ┃
+  ┃                             │                             │                             │                                  ┃
+  ┃                             │                             │  OMNeT++/Veins              │                                  ┃
+  ┃                             │                             │                             │                                  ┃
+  ┃                             │                             │                             │                                  ┃
+  ┃   OMNeT++ + INET            │ Channel estimation,         │ • Extensible, supports      │ • Requires C++/Python            ┃
+  ┃                             │ congestion control          │ custom ML modules (e.g.,    │                                  ┃
+  ┃                             │                             │ TensorFlow                  │  knowledge                       ┃
+  ┃                             │ (ML)                        │                             │                                  ┃
+  ┃                             │                             │  integration)               │                                  ┃
+  ┃                             │                             │                             │                                  ┃
+  ┃                             │                             │                             │                                  ┃
+  ┃   Limosim                   │ Trajectory prediction       │ • Lightweight, fast, easy   │ • Limited support for            ┃
+  ┃                             │ (Gaussian mixture,          │ to prototype ML             │ large‑scale                      ┃
+  ┃                             │                             │                             │                                  ┃
+  ┃                             │  LSTM)                      │  models                     │  scenarios                       ┃
+  ┃                             │                             │                             │                                  ┃
+  ┃                             │                             │                             │                                  ┃
+  ┃   OpenCV + TensorFlow/Keras │ Road scene segmentation,    │ • Mature deep learning      │ • Requires separate              ┃
+  ┃                             │ driver‑assist               │ libraries, GPU              │ simulation of network            ┃
+  ┃                             │                             │                             │                                  ┃
+  ┃                             │  ML                         │  support                    │  dynamics                        ┃
+  ┃                             │                             │                             │                                  ┃
+  ┃                                                                                                                            ┃
+  ┃                                                                                                                            ┃
+  ┃  Take‑away:                                                                                                                ┃
+  ┃                                                                                                                            ┃
+  ┃  • For traffic prediction or congestion control using ML, OMNeT++/Veins or Limosim are common because they already         ┃
+  ┃  provide mobility data.                                                                                                    ┃
+  ┃  • For deep‑learning based perception (e.g., lane detection, object recognition), researchers usually separate the ML      ┃
+  ┃  training from the simulation, then inject the trained model into the network simulator.                                   ┃
+  ┃                                                                                                                            ┃
+  ┃  ─────────────────────────────────────────                                                                                 ┃
+  ┃                                                                                                                            ┃
+  ┃  ### 4. Summary of Pros & Cons                                                                                             ┃
+  ┃                                                                                                                            ┃
+  ┃                                                                                                                            ┃
+  ┃                               │                             │                             │                                ┃
+  ┃  ─────────────────────────────┼─────────────────────────────┼─────────────────────────────┼────────────────────────────    ┃
+  ┃                               │                             │                             │                                ┃
+  ┃   Network (PHY/MAC)           │ ns‑3                        │ Accurate models, large      │ Slow for very large            ┃
+  ┃                               │                             │                             │                                ┃
+  ┃                               │                             │  community                  │  topologies                    ┃
+  ┃                               │                             │                             │                                ┃
+  ┃                               │                             │                             │                                ┃
+  ┃                               │ OMNeT++/INET                │ Extensible, GUI, easy to    │ Requires C++                   ┃
+  ┃                               │                             │                             │                                ┃
+  ┃                               │                             │  plug‑in                    │  knowledge                     ┃
+  ┃                               │                             │                             │                                ┃
+  ┃                               │                             │                             │                                ┃
+  ┃   Mobility coupling           │ Veins                       │ Realistic mobility +        │ Installation                   ┃
+  ┃                               │                             │                             │                                ┃
+  ┃                               │                             │  network                    │  complexity                    ┃
+  ┃                               │                             │                             │                                ┃
+  ┃                               │                             │                             │                                ┃
+  ┃                               │ Limosim                     │ Fast,                       │ Limited                        ┃
+  ┃                               │                             │                             │                                ┃
+  ┃                               │                             │  simple                     │  realism                       ┃
+  ┃                               │                             │                             │                                ┃
+  ┃                               │                             │                             │                                ┃
+  ┃   Security                    │ Custom OMNeT++              │ Tight                       │ Limited ML                     ┃
+  ┃                               │                             │                             │                                ┃
+  ┃                               │  modules                    │  integration                │  support                       ┃
+  ┃                               │                             │                             │                                ┃
+  ┃                               │                             │                             │                                ┃
+  ┃                               │ SimuSec /                   │ Attack/defense              │ Poor                           ┃
+  ┃                               │                             │                             │                                ┃
+  ┃                               │  VSim                       │  modularity                 │  documentation                 ┃
+  ┃                               │                             │                             │                                ┃
+  ┃                               │                             │                             │                                ┃
+  ┃   ML / Data processing        │ OMNeT++ + ML                │ Seamless                    │ Steep learning                 ┃
+  ┃                               │                             │                             │                                ┃
+  ┃                               │  libraries                  │  integration                │  curve                         ┃
+  ┃                               │                             │                             │                                ┃
+  ┃                               │                             │                             │                                ┃
+  ┃                               │ Limosim                     │ Lightweight                 │ Limited                        ┃
+  ┃                               │                             │                             │                                ┃
+  ┃                               │                             │                             │  scalability                   ┃
+  ┃                               │                             │                             │                                ┃
+  ┃                               │                             │                             │                                ┃
+  ┃   Blockchain                  │ Veins‑Blockchain            │ Demonstrates                │ Simplistic, no performance     ┃
+  ┃                               │                             │                             │                                ┃
+  ┃                               │                             │  feasibility                │  data                          ┃
+  ┃                               │                             │                             │                                ┃
+  ┃                                                                                                                            ┃
+  ┃                                                                                                                            ┃
+  ┃   Practical advice                                                                                                       ┃
+  ┃                                                                                                                            ┃
+  ┃   • Start with ns‑3 or OMNeT++/Veins if you need accurate PHY/MAC and realistic mobility.                                  ┃
+  ┃   • If your focus is ML‑based traffic prediction or congestion control, consider OMNeT++ + ML libraries or Limosim for     ┃
+  ┃   rapid prototyping.                                                                                                       ┃
+  ┃   • For security studies, build custom IDS modules inside your chosen network simulator; dedicated security simulators     ┃
+  ┃   are still niche.                                                                                                         ┃
+  ┃   • Always benchmark the chosen simulator against the scale of your scenario; some simulators (e.g., ns‑3) can become a    ┃
+  ┃   bottleneck for thousands of nodes.                                                                                       ┃
+  ┃                                                                                                                            ┃
+  ┃  These points cover the most commonly used simulators for the network, cybersecurity, and data‑processing aspects of       ┃
+  ┃  VANETs, along with their main advantages and limitations.

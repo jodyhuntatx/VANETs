@@ -1,0 +1,66 @@
+VANET‑Overview – Key Take‑aways                                                
+                                                                                      
+What is a VANET?         
+A specialised subclass of Mobile Ad‑Hoc Networks (MANETs) where vehicles (OBUs)             
+communicate with each other (V2V) and with roadside infrastructure (RSUs,V2I).                                              
+                                                                                  
+Core components          
+
+	• OBU – on‑board unit handling data collection, processing,
+        and wireless links (IEEE 802.11p,DSRC, C‑V2X).                                       
+    • RSU – static roadside unit extending coverage,relaying messages,
+        and providing internet connectivity.                                       
+    • AU – application‑level interfaces that share resources with the OBU.
+                                                                           
+Communication paradigms
+    • V2V – direct ad‑hoc links.                             
+    • V2I – vehicle ↔ infrastructure.                        
+    • Hybrid – combination of both.                             
+    • Emerging: V2P (vehicle‑to‑pedestrian).
+                                                                              
+Key technologies         
+    • DSRC/WAVE (IEEE 802.11p)                            
+        – 5.85–5.925 GHz, 300 m–1 km range, 6–27 Mbps.                                                                          
+    • IEEE 802.11bd                                       
+        – next‑gen, higher reliability and throughput.     
+    • C‑V2X (LTE‑A, 5G‑V2X)                               
+        – longer‑range, lower latency for autonomous driving.                                           
+
+MAC & Routing
+    • CSMA/CA (802.11p) can suffer from hidden terminals; research
+        on QoS‑aware, density‑aware MACs.                                               
+    • Routing families: topology‑based (proactive/reactive/hybrid),
+        position‑based (GPS‑driven), cluster‑based, geocast, broadcast, delay‑tolerant.                          
+    • Recent work incorporates AI/ML (reinforcement learning, decision trees)
+        for adaptive routing and network optimisation.                                      
+                                                                                 
+Security & Privacy
+    • Threats: spoofing, Sybil, DoS, message tampering, replay, impersonation, location tracking.
+    • Requirements: authentication, confidentiality, integrity, availability, non‑repudiation, privacy.
+    • Mechanisms: asymmetric PKI, group/ring signatures, pseudonyms, batch verification, cooperative authentication.
+    • Emerging solutions: lattice‑based, quantum‑resistant schemes; SDN‑controlled security (centralised monitoring, anomaly detection).
+
+Applications
+    • Safety – collision warning, lane‑change alert, emergency video, incident management (≤ 200 ms latency, 10–1000 m range).
+    • Traffic Management  – congestion monitoring, dynamic routing, adaptive cruise control, platooning.
+    • Convenience/Infotainment – e‑toll, parking, entertainment, V2I data services.
+
+Future Directions
+    • Edge Computing – low‑latency processing close to vehicles.
+    • AI/ML – real‑time routing, anomaly detection, traffic prediction.
+    • Blockchain – tamper‑proof data sharing, decentralized trust.
+    • 5G/6G Integration – higher bandwidth, ultra‑low latency, network slicing.
+    • Scalability & Interoperability – managing broadcast storms, ensuring cross‑vendor compatibility.
+
+Open Challenges
+    • Efficient, scalable broadcast & geocast in high‑density traffic.
+    • Robust, privacy‑preserving authentication without excessive overhead.
+    • Security of SDN controllers and multi‑controller resilience.
+    • Seamless handover between V2V, V2I, and cellular links.
+    
+Bottom line: The paper provides a comprehensive survey of VANET architecture,  
+    communication standards, routing protocols, security/privacy issues, and       
+    application domains. It underscores the need for AI‑driven optimisation,       
+    quantum‑resistant cryptography, and edge‑cloud integration to meet the         
+    stringent latency, reliability, and security requirements of future            
+    connected‑vehicle ecosystems.

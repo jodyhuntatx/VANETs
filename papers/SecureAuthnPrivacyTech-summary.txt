@@ -1,0 +1,86 @@
+  ┃  Security challenges in VANETs can be grouped into three broad categories that follow the logical layers of a vehicular    ┃
+  ┃  network.                                                                                                                  ┃
+  ┃                                                                                                                            ┃
+  ┃                                                                                                                            ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃  ──────────────────────┼───────────────────────────────┼───────────────────────────────┼───────────────────────────────    ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃   1. Network‑level     │ The                           │ • Authentication of nodes     │ • Sybil attacks (one device       ┃
+  ┃                        │                               │ (vehicles, RSUs, cloud).      │ masquerading as many).            ┃
+  ┃                        │ infrastructure                │                               │                                   ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃                        │  that connects vehicles,      │                               │                                   ┃
+  ┃                        │ roadside units (RSUs) and the │ • Secure routing &            │ • Packet dropping /               ┃
+  ┃                        │                               │ forwarding.                   │ blackhole.                        ┃
+  ┃                        │  cloud.                       │                               │                                   ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃                        │                               │ • Privacy & anonymity of      │ • Replay /                        ┃
+  ┃                        │                               │ vehicles.                     │                                   ┃
+  ┃                        │                               │                               │  impersonation.                   ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃                        │                               │ • Detection & revocation of   │                                   ┃
+  ┃                        │                               │ misbehaving nodes.            │                                   ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃                        │                               │ • Trust & reputation          │                                   ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃                        │                               │  management.                  │                                   ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃   2. Application‑level │ The                           │ • Integrity of safety         │ • Message spoofing / false        ┃
+  ┃                        │                               │ messages (tamper‑resistance). │ alarms.                           ┃
+  ┃                        │ services                      │                               │                                   ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃                        │  that use the network (e.g.,  │                               │                                   ┃
+  ┃                        │ safety‑message dissemination, │ • Availability of critical    │ • Denial‑of‑service on safety     ┃
+  ┃                        │ infotainment, V2I             │ alerts.                       │ messages.                         ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃                        │  commerce).                   │                               │                                   ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃                        │                               │ • Authenticity of data        │ • Insecure data                   ┃
+  ┃                        │                               │ sources.                      │                                   ┃
+  ┃                        │                               │                               │  aggregation.                     ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃                        │                               │ • Data‑sharing protocols      │                                   ┃
+  ┃                        │                               │ (e.g., cooperative            │                                   ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃                        │                               │  downloading).                │                                   ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃   3. Data‑level        │ The                           │ • Confidentiality of location │ • Tracking / profiling of         ┃
+  ┃                        │                               │ / driving data.               │ vehicles.                         ┃
+  ┃                        │ information                   │                               │                                   ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃                        │  that vehicles generate,      │                               │                                   ┃
+  ┃                        │ exchange, and                 │ • Conditional privacy         │ • Privacy‑breaching signature     ┃
+  ┃                        │                               │ (pseudonym changes,           │ schemes.                          ┃
+  ┃                        │  store.                       │ revocation).                  │                                   ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃                        │                               │                               │ • Uncontrolled data               ┃
+  ┃                        │                               │ • Secure storage & logging.   │                                   ┃
+  ┃                        │                               │                               │  sharing.                         ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃                        │                               │ • Data‑forwarding &           │                                   ┃
+  ┃                        │                               │ cooperative                   │                                   ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃                        │                               │  sensing.                     │                                   ┃
+  ┃                        │                               │                               │                                   ┃
+  ┃                                                                                                                            ┃
+  ┃                                                                                                                            ┃
+  ┃  Why the split matters                                                                                                     ┃
+  ┃                                                                                                                            ┃
+  ┃  • Network level deals with who is talking to whom and how we verify identities in a highly dynamic,                       ┃
+  ┃  infrastructure‑limited environment.                                                                                       ┃
+  ┃  • Application level is about what the messages mean – ensuring that safety alerts, traffic updates, or infotainment data  ┃
+  ┃  are trustworthy and timely.                                                                                               ┃
+  ┃  • Data level focuses on how the data itself is protected – confidentiality, integrity, and privacy of the raw sensor      ┃
+  ┃  readings or vehicle logs that are exchanged or stored.                                                                    ┃
+  ┃                                                                                                                            ┃
+  ┃  This tripartite view is widely used in the VANET literature to structure security solutions, evaluate protocols, and      ┃
+  ┃  pinpoint where a particular attack can be mitigated.

@@ -1,0 +1,263 @@
+  ┃  ─────────────────────────────────────────                                      ┃
+  ┃                                                                                 ┃
+  ┃  Literature Review: V2X Cyber‑Physical Security                                 ┃
+  ┃                                                                                 ┃
+  ┃  ─────────────────────────────────────────                                      ┃
+  ┃                                                                                 ┃
+  ┃  ### 1. Overview of V2X                                                         ┃
+  ┃                                                                                 ┃
+  ┃  Vehicle‑to‑everything (V2X) communications encompass a broad spectrum of       ┃
+  ┃  wireless interfaces—DSRC, IEEE 802.11p, LTE‑V, 5G NR, and emerging sidelink    ┃
+  ┃  technologies—that enable vehicles to exchange information with roadside        ┃
+  ┃  infrastructure, other vehicles, pedestrians, and the cloud. The fundamental    ┃
+  ┃  objective of V2X is to enhance road safety, improve traffic efficiency, and    ┃
+  ┃  support autonomous driving by providing timely, reliable, and secure data      ┃
+  ┃  streams.                                                                       ┃
+  ┃                                                                                 ┃
+  ┃  The early conceptualization of V2X dates back to the 2004 IEEE 802.11p         ┃
+  ┃  standard [1], which laid the foundation for Dedicated Short‑Range              ┃
+  ┃  Communications (DSRC). Subsequent works expanded the scope of V2X to include   ┃
+  ┃  vehicle‑to‑infrastructure (V2I) and vehicle‑to‑vehicle (V2V) scenarios,        ┃
+  ┃  emphasizing the need for low‑latency and high‑throughput communication [2].    ┃
+  ┃  The evolution of the IEEE 1609 family of standards (1609.2–1609.4) formalized  ┃
+  ┃  the security and spectrum management layers for vehicular networks,            ┃
+  ┃  integrating with the broader Intelligent Transport Systems (ITS) framework.    ┃
+  ┃                                                                                 ┃
+  ┃  Large‑scale deployments and testbeds, such as the European ITS‑GATE and the    ┃
+  ┃  U.S. NHTSA ITS testbed, have validated the feasibility of V2X in real‑world    ┃
+  ┃  scenarios, revealing both the performance potential and the security           ┃
+  ┃  challenges that accompany ubiquitous connectivity [4], [5]. The literature     ┃
+  ┃  also highlights the critical role of channel modeling and propagation studies  ┃
+  ┃  in accurately simulating V2X environments, ensuring that security mechanisms   ┃
+  ┃  are evaluated under realistic conditions [6].                                  ┃
+  ┃                                                                                 ┃
+  ┃  ─────────────────────────────────────────                                      ┃
+  ┃                                                                                 ┃
+  ┃  ### 2. Threats in V2X                                                          ┃
+  ┃                                                                                 ┃
+  ┃  V2X systems are inherently exposed to a wide range of cyber‑physical attacks   ┃
+  ┃  due to their openness and reliance on wireless broadcast. The threat           ┃
+  ┃  landscape includes:                                                            ┃
+  ┃                                                                                 ┃
+  ┃                                                                                 ┃
+  ┃                              │                             │                    ┃
+  ┃  ────────────────────────────┼─────────────────────────────┼────────────────    ┃
+  ┃                              │                             │                    ┃
+  ┃   Spoofing / Faking          │ Misleading vehicles about   │ [                  ┃
+  ┃                              │ road conditions or          │                    ┃
+  ┃                              │                             │ 7], [              ┃
+  ┃                              │  traffic                    │                    ┃
+  ┃                              │                             │ 8], [              ┃
+  ┃                              │                             │                    ┃
+  ┃                              │                             │ 9                  ┃
+  ┃                              │                             │                    ┃
+  ┃                              │                             │ ]                  ┃
+  ┃                              │                             │                    ┃
+  ┃                              │                             │                    ┃
+  ┃   Denial‑of‑Service (DoS)    │ Disrupting message          │ [                  ┃
+  ┃                              │ dissemination, causing      │                    ┃
+  ┃                              │ collision                   │ 10]–[              ┃
+  ┃                              │                             │                    ┃
+  ┃                              │  risk                       │ 12                 ┃
+  ┃                              │                             │                    ┃
+  ┃                              │                             │ ]                  ┃
+  ┃                              │                             │                    ┃
+  ┃                              │                             │                    ┃
+  ┃   Message Replay             │ Re‑injecting stale safety   │ [                  ┃
+  ┃                              │ messages to create false    │                    ┃
+  ┃                              │                             │ 13]–[              ┃
+  ┃                              │  hazards                    │                    ┃
+  ┃                              │                             │ 15                 ┃
+  ┃                              │                             │                    ┃
+  ┃                              │                             │ ]                  ┃
+  ┃                              │                             │                    ┃
+  ┃                              │                             │                    ┃
+  ┃   Sybil Attacks              │ Fabricating multiple        │ [                  ┃
+  ┃                              │ identities to manipulate    │                    ┃
+  ┃                              │ network                     │ 16]–[              ┃
+  ┃                              │                             │                    ┃
+  ┃                              │  topology                   │ 18                 ┃
+  ┃                              │                             │                    ┃
+  ┃                              │                             │ ]                  ┃
+  ┃                              │                             │                    ┃
+  ┃                              │                             │                    ┃
+  ┃   Jamming / Physical Layer   │ Broad‑area interference,    │ [                  ┃
+  ┃   Attacks                    │ degrading communication     │                    ┃
+  ┃                              │                             │ 19]–[              ┃
+  ┃                              │  quality                    │                    ┃
+  ┃                              │                             │ 21                 ┃
+  ┃                              │                             │                    ┃
+  ┃                              │                             │ ]                  ┃
+  ┃                              │                             │                    ┃
+  ┃                              │                             │                    ┃
+  ┃   Malicious Node Injection   │ Compromised vehicles acting │ [                  ┃
+  ┃                              │ as sources of false         │                    ┃
+  ┃                              │                             │ 22]–[              ┃
+  ┃                              │  data                       │                    ┃
+  ┃                              │                             │ 24                 ┃
+  ┃                              │                             │                    ┃
+  ┃                              │                             │ ]                  ┃
+  ┃                              │                             │                    ┃
+  ┃                              │                             │                    ┃
+  ┃   Firmware / ECU Exploits    │ Unauthorized access to      │ [                  ┃
+  ┃                              │ vehicle control             │                    ┃
+  ┃                              │                             │ 25]–[              ┃
+  ┃                              │  systems                    │                    ┃
+  ┃                              │                             │ 28                 ┃
+  ┃                              │                             │                    ┃
+  ┃                              │                             │ ]                  ┃
+  ┃                              │                             │                    ┃
+  ┃                                                                                 ┃
+  ┃                                                                                 ┃
+  ┃  Key research has identified the adversarial nature of V2X, where attackers     ┃
+  ┃  can simultaneously target the physical, MAC, and application layers. For       ┃
+  ┃  instance, the work on Malicious Node Detection using machine learning [29]     ┃
+  ┃  demonstrates the feasibility of identifying compromised vehicles based on      ┃
+  ┃  traffic patterns. Moreover, Threat Modeling for autonomous robotic vehicles    ┃
+  ┃  has highlighted the necessity of Bayesian networks to detect anomalies in      ┃
+  ┃  sensor fusion pipelines [30].                                                  ┃
+  ┃                                                                                 ┃
+  ┃  ─────────────────────────────────────────                                      ┃
+  ┃                                                                                 ┃
+  ┃  ### 3. V2X Security Solutions                                                  ┃
+  ┃                                                                                 ┃
+  ┃  #### 3.1 Cryptographic Foundations                                             ┃
+  ┃                                                                                 ┃
+  ┃  Early V2X security mechanisms rely on asymmetric cryptography and certificate  ┃
+  ┃  revocation lists (CRLs). The IEEE 1609.2 standard introduces a Public Key      ┃
+  ┃  Infrastructure (PKI) that issues pseudonym certificates to vehicles, ensuring  ┃
+  ┃  authentication while preserving privacy [31]. However, the overhead of CRL     ┃
+  ┃  distribution and certificate management has motivated the exploration of       ┃
+  ┃  dynamic key management schemes that adapt to network density and mobility      ┃
+  ┃  [32], [33].                                                                    ┃
+  ┃                                                                                 ┃
+  ┃  #### 3.2 Reputation and Trust Models                                           ┃
+  ┃                                                                                 ┃
+  ┃  Reputation systems assign trust scores to vehicles based on historical         ┃
+  ┃  behavior and cross‑vehicle validation. Works such as Reputation‑Based Trust    ┃
+  ┃  Management for VANETs [34] and Trust‑Based Security for Vehicular Networks     ┃
+  ┃  [35] propose probabilistic models that weigh message authenticity against      ┃
+  ┃  observed anomalies. These systems are complemented by Sybil‑proof protocols    ┃
+  ┃  that use physical‑layer attributes (e.g., RSSI, Doppler shift) to detect       ┃
+  ┃  identity fabrication [36], [37].                                               ┃
+  ┃                                                                                 ┃
+  ┃  #### 3.3 Intrusion Detection Systems (IDS)                                     ┃
+  ┃                                                                                 ┃
+  ┃  Intrusion detection for vehicular networks often employs signature‑based or    ┃
+  ┃  anomaly‑based approaches. Signature‑based IDS rely on pre‑defined attack       ┃
+  ┃  patterns, whereas anomaly‑based IDS learn normal traffic profiles and flag     ┃
+  ┃  deviations. The VANET‑IDS framework [38] illustrates an anomaly‑based system   ┃
+  ┃  using a sliding window over message timestamps. More recent approaches apply   ┃
+  ┃  deep learning for IDS, such as LSTM‑based Intrusion Detection [39], which      ┃
+  ┃  captures temporal dependencies in message streams.                             ┃
+  ┃                                                                                 ┃
+  ┃  #### 3.4 Physical‑Layer Security                                               ┃
+  ┃                                                                                 ┃
+  ┃  Physical‑layer techniques exploit channel randomness to generate shared        ┃
+  ┃  secrets or detect eavesdroppers. Studies on Gaussian Mixture Bayesian          ┃
+  ┃  Learning for Channel Estimation [40] and Deep Learning for OFDM Signal         ┃
+  ┃  Detection [41] demonstrate that machine learning can enhance the resilience    ┃
+  ┃  of V2V links against jamming and eavesdropping.                                ┃
+  ┃                                                                                 ┃
+  ┃  ─────────────────────────────────────────                                      ┃
+  ┃                                                                                 ┃
+  ┃  ### 4. V2X Security Solutions with AI                                          ┃
+  ┃                                                                                 ┃
+  ┃  Artificial Intelligence (AI) has emerged as a powerful tool for both           ┃
+  ┃  defending against and simulating attacks in V2X environments.                  ┃
+  ┃                                                                                 ┃
+  ┃  #### 4.1 Machine Learning for Anomaly Detection                                ┃
+  ┃                                                                                 ┃
+  ┃  Traditional ML classifiers (e.g., Random Forest, SVM) have been applied to     ┃
+  ┃  detect anomalous behavior in vehicular data streams. Malicious Node Detection  ┃
+  ┃  using supervised learning [42] shows high detection rates with modest          ┃
+  ┃  false‑positive rates. In contrast, Recurrent Neural Networks (RNNs) and Long   ┃
+  ┃  Short‑Term Memory (LSTM) networks excel at modeling sequential traffic         ┃
+  ┃  patterns, enabling early detection of sophisticated attacks [43], [44].        ┃
+  ┃                                                                                 ┃
+  ┃  #### 4.2 Generative Adversarial Networks (GANs) for Attack Modeling            ┃
+  ┃                                                                                 ┃
+  ┃  GANs have been leveraged to generate realistic attack scenarios, facilitating  ┃
+  ┃  the evaluation of IDS robustness. The IDSGAN framework [45] synthesizes        ┃
+  ┃  malicious messages that mimic legitimate traffic, exposing vulnerabilities in  ┃
+  ┃  rule‑based IDS. Likewise, Synthetic Cyber Intrusion Alerts generated via GANs  ┃
+  ┃  provide datasets for training robust detectors [46].                           ┃
+  ┃                                                                                 ┃
+  ┃  #### 4.3 Reinforcement Learning for Resource Allocation                        ┃
+  ┃                                                                                 ┃
+  ┃  Reinforcement learning (RL) methods have been applied to allocate resources    ┃
+  ┃  in V2V links while mitigating congestion and ensuring fairness. Deep RL for    ┃
+  ┃  V2V Resource Allocation [47] demonstrates that an RL agent can dynamically     ┃
+  ┃  adjust channel assignments to maintain low latency.                            ┃
+  ┃                                                                                 ┃
+  ┃  #### 4.4 Adversarial Attacks on V2X AI Models                                  ┃
+  ┃                                                                                 ┃
+  ┃  Adversarial perturbations pose a threat to AI‑based V2X systems. Research on   ┃
+  ┃  Adversarial Attacks on Deep Learning in computer vision [48] underscores the   ┃
+  ┃  need for robust training and defense mechanisms, such as adversarial training  ┃
+  ┃  and input sanitization, in vehicular contexts.                                 ┃
+  ┃                                                                                 ┃
+  ┃  ─────────────────────────────────────────                                      ┃
+  ┃                                                                                 ┃
+  ┃  ### 5. V2X Security Solutions with Blockchain                                  ┃
+  ┃                                                                                 ┃
+  ┃  Blockchain technology offers tamper‑proof data sharing, decentralized trust,   ┃
+  ┃  and immutable audit trails—attributes that align well with V2X security        ┃
+  ┃  requirements.                                                                  ┃
+  ┃                                                                                 ┃
+  ┃  #### 5.1 Key Management and Access Control                                     ┃
+  ┃                                                                                 ┃
+  ┃  Dynamic key management schemes that leverage blockchain’s distributed ledger   ┃
+  ┃  can provide secure, scalable authentication for heterogeneous ITS systems.     ┃
+  ┃  The Blockchain‑Based Dynamic Key Management framework [49] demonstrates that   ┃
+  ┃  cryptographic keys can be issued and revoked without a central authority.      ┃
+  ┃                                                                                 ┃
+  ┃  #### 5.2 Secure Message Exchange                                               ┃
+  ┃                                                                                 ┃
+  ┃  Dedicated blockchain protocols, such as Vanet‑Blockchain [50] and Secure       ┃
+  ┃  Message Exchange in VANET [51], enable vehicles to record and verify safety    ┃
+  ┃  messages on a public ledger, preventing tampering and providing traceability.  ┃
+  ┃                                                                                 ┃
+  ┃  #### 5.3 Privacy Preservation                                                  ┃
+  ┃                                                                                 ┃
+  ┃  Privacy‑preserving mechanisms, such as pseudonym rotation and zero‑knowledge   ┃
+  ┃  proofs, can be integrated with blockchain to protect user identities while     ┃
+  ┃  ensuring accountability. The Privacy‑Preserving Blockchain for ITS study [52]  ┃
+  ┃  outlines a consensus mechanism that balances throughput and anonymity.         ┃
+  ┃                                                                                 ┃
+  ┃  #### 5.4 Interoperability with Existing Standards                              ┃
+  ┃                                                                                 ┃
+  ┃  Blockchain can be embedded within the IEEE 1609.2 PKI, providing a             ┃
+  ┃  decentralized revocation mechanism that reduces the burden on certificate      ┃
+  ┃  authorities. Studies on Blockchain for Vehicular Communications [53] propose   ┃
+  ┃  hybrid models where blockchain handles high‑level policy decisions, while      ┃
+  ┃  lightweight cryptography secures low‑level message exchanges.                  ┃
+
+
+R. Shrestha, R. Bajracharya, A.P. Shrestha, S.Y. Nam, A new-type of blockchain
+for secure message exchange in vanet, Digital Commun. Netw. (2019).  
+http://refhub.elsevier.com/S2214-2096(19)30261-X/bib7368726573746861323031396E6577s1
+
+The authors describe a blockchain scheme for secure V2V communication as shown in 
+Figs. 11 and 12. Here, all vehicles broadcast their position through beacon messages 
+(e.g.driving status and position of vehicles), where a location certificate (LC) is 
+generated as digital proof. 
+
+Such a blockchain scheme has two modules:
+	1) broadcasting module and 
+	2) mining module.
+
+In the broadcasting module, a vehicle broadcasts event messages to
+its neighboring vehicles during an event. The event message has
+data attributes such as a type of event, pseudo ID, Proof of loca-
+tion and level of trust.
+
+The peer vehicles evaluate the trust level of sender vehicle by 
+validating the event message in the mining module. These vehicles 
+use message verification policies to validate the message trustworthiness.
+
+Therefore, it is evident that the use of blockchain in VANET ensures
+the authenticity of the broadcasted messages and at the same time, it
+satisfies the conditional anonymity. Its distributed data structure 
+offers faster access to information than the central cloud servers.
+
